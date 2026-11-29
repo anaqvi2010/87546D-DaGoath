@@ -23,21 +23,26 @@ Robot code for our VEX V5 robot, written with [PROS](https://pros.cs.purdue.edu/
 
 ## Features
 
-- Driver control (tank / arcade drive)
-- [Mechanism 1, e.g. intake]
-- [Mechanism 2, e.g. lift / catapult / clamp]
-- Autonomous routines selectable before the match
-- [Odometry / PID / other libraries, if any]
+- Tank drive
+- Intake
+- Cascade lift
+- Banshee claw
+- Passive toggle mechanisms
+- Side Hummer mechanism
+- Automatic scoring (one button)
+- Two autonomous routines, chosen by starting location
+- Odometry + PID for accurate autonomous movement, with an inertial sensor for heading
 
 ## Hardware
 
-| Component | Port | Notes |
-|-----------|------|-------|
-| Left drive motor(s) | 1, 2 | Reversed |
-| Right drive motor(s) | 3, 4 | |
-| Intake | 5 | |
-| Inertial sensor | 10 | |
-| [Add more] | | |
+| Component | Port(s) | Notes |
+|-----------|---------|-------|
+| Left drive motors | 18, 19 | |
+| Right drive motors | 16, 17 | |
+| Intake | 9 | |
+| Banshee claw | 8 | |
+| Cascade | 11, 12 | |
+| Inertial sensor | 15 | Used for odometry / turning PID |
 
 > Update this table whenever ports change so everyone wires and codes against the same layout.
 
@@ -98,19 +103,22 @@ pros make clean
 
 | Input | Action |
 |-------|--------|
-| Left stick | Left drive |
-| Right stick | Right drive |
-| R1 / R2 | [e.g. intake in / out] |
-| L1 / L2 | [e.g. lift up / down] |
-| A | [e.g. toggle clamp] |
-| [Add more] | |
+| Left stick | Left drive (tank) |
+| Right stick | Right drive (tank) |
+| R1 / R2 | Cascade up / down |
+| L1 / L2 | Banshee claw + intake |
+| B | Automatic scoring |
+| X | Hummer mechanism |
+| Y | Banshee lift |
 
 ## Autonomous
 
+We have two autonomous routines, selected based on our starting location. Both use odometry, PID, and the inertial sensor.
+
 | Routine | Description | Starting position |
 |---------|-------------|-------------------|
-| `auton_1` | [e.g. Match auton, red left] | [Position] |
-| `auton_2` | [e.g. Skills run] | [Position] |
+| `auton_1` | Scores 3 pins and cups, then changes toggles | [Position, e.g. left] |
+| `auton_2` | Scores 3 pins and cups, then changes toggles | [Position, e.g. right] |
 
 Select the routine by [describe how: auton selector on the brain screen, limit switch, etc.].
 
@@ -126,8 +134,14 @@ Please don't push untested code directly to `main`. `main` should always be the 
 
 ## Team
 
-- [Name] – [Role, e.g. programmer]
-- [Name] – [Role]
+| Name | Role |
+|------|------|
+| Chris | Building, Strategy, Designer |
+| Azaan | Programmer, Sub Builder, CAD |
+| Hailey | Notebook, Food Eater #1 |
+| Clara | Notebook, Food Eater #2 |
+| Ian | Strategy, Rule Master, Dog Eater |
+| Dongchan | Driver, Professional Doom Scroller, Wannabe 5'4" Hooper, Ego Master |
 
 ---
 
