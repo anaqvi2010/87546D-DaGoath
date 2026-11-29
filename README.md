@@ -141,7 +141,7 @@ Please don't push untested code directly to `main`. `main` should always be the 
 | Hailey | Notebook, Food Eater #1 |
 | Clara | Notebook, Food Eater #2 |
 | Ian | Strategy, Rule Master, Dog Eater |
-| Dongchan | Driver, Professional Doom Scroller, Wannabe 5'4" Hooper, Ego Master |
+| Dongchan | Driver, Professional Doom Scroller, Wannabe 5'4" Hooper, Ego Master, Pedo |
 
 ---
 
