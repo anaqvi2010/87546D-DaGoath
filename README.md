@@ -1,87 +1,134 @@
-# 87546D-DaGoath
-Official PROS C++ codebase for DaGoath's VEX V5 competition robot, The Big D
+# 87546D – The Big Dipper Robot Code
 
-The Big D is our VEX V5 competition robot, developed and programmed using PROS (C++). This repository contains our robot's source code, autonomous routines, control systems, and ongoing software development.
+Robot code for our VEX V5 robot, written with [PROS](https://pros.cs.purdue.edu/).
 
-About the Team
+**Season / Game:** [e.g. VEX V5RC – Game Name]
+**Robot Name:** [Robot Name]
 
-DaGoath is a VEX Robotics team focused on engineering, programming, CAD, and competitive robotics.
+---
 
-Our development process involves designing, building, testing, and continuously improving our robot to maximize performance on the competition field.
+## Table of Contents
 
+- [Features](#features)
+- [Hardware](#hardware)
+- [Getting Started](#getting-started)
+- [Building and Uploading](#building-and-uploading)
+- [Project Structure](#project-structure)
+- [Controls](#controls)
+- [Autonomous](#autonomous)
+- [Contributing](#contributing)
+- [Team](#team)
 
+---
 
+## Features
 
+- Driver control (tank / arcade drive)
+- [Mechanism 1, e.g. intake]
+- [Mechanism 2, e.g. lift / catapult / clamp]
+- Autonomous routines selectable before the match
+- [Odometry / PID / other libraries, if any]
 
-Team
+## Hardware
 
-DaGoath
+| Component | Port | Notes |
+|-----------|------|-------|
+| Left drive motor(s) | 1, 2 | Reversed |
+| Right drive motor(s) | 3, 4 | |
+| Intake | 5 | |
+| Inertial sensor | 10 | |
+| [Add more] | | |
 
-Robot
+> Update this table whenever ports change so everyone wires and codes against the same layout.
 
-The Big D
+## Getting Started
 
-Platform
+### Prerequisites
 
-VEX V5
+- [VS Code](https://code.visualstudio.com/)
+- [PROS extension for VS Code](https://marketplace.visualstudio.com/items?itemName=sigbots.pros) (installs the PROS CLI and toolchain for you)
+- [Git](https://git-scm.com/)
 
-Programming
+### Clone the repo
 
-C++
+```bash
+git clone https://github.com/[your-org]/[your-repo].git
+cd [your-repo]
+```
 
-Framework
+Open the folder in VS Code. The PROS extension will detect the project automatically.
 
-PROS
+## Building and Uploading
 
-Repository Structure
+Using the PROS CLI (in the PROS Integrated Terminal in VS Code):
 
-DaGoath-The-Big-D/
-│
-├── src/                 # Main robot source code
-├── include/             # Header files
-├── tests/               # Testing code (if applicable)
-│
-├── project.pros         # PROS project configuration
-├── Makefile             # Build configuration
-├── README.md
-└── .gitignore
+```bash
+pros make          # build the project
+pros upload        # upload to the brain
+pros mu            # build + upload in one step
+pros terminal      # view printed output from the brain
+```
 
-Programming
+Or use the PROS sidebar in VS Code: **Build**, **Upload**, and **Build & Upload** buttons.
 
-The robot is programmed using PROS, with C++ handling the robot's movement, mechanisms, and autonomous functionality.
+To clean a broken build:
 
-Our software includes:
+```bash
+pros make clean
+```
 
-Drive System — Chassis movement and driver control.
+## Project Structure
 
-Mechanisms — Control of the robot's individual mechanisms.
+```
+.
+├── include/          # Header files (.h / .hpp)
+│   ├── main.h
+│   └── ...
+├── src/              # Source files (.cpp / .c)
+│   ├── main.cpp      # initialize, autonomous, opcontrol, etc.
+│   └── ...
+├── firmware/         # Library files (.a) for added templates
+├── static/           # Static files (e.g. SD card assets)
+├── project.pros      # PROS project config
+├── Makefile
+└── README.md
+```
 
-Autonomous — Pre-programmed routines for autonomous operation.
+## Controls
 
-Driver Control — Controller inputs and mechanism controls.
+| Input | Action |
+|-------|--------|
+| Left stick | Left drive |
+| Right stick | Right drive |
+| R1 / R2 | [e.g. intake in / out] |
+| L1 / L2 | [e.g. lift up / down] |
+| A | [e.g. toggle clamp] |
+| [Add more] | |
 
-Pneumatics — Pneumatic system management.
+## Autonomous
 
-Development
+| Routine | Description | Starting position |
+|---------|-------------|-------------------|
+| `auton_1` | [e.g. Match auton, red left] | [Position] |
+| `auton_2` | [e.g. Skills run] | [Position] |
 
-This repository serves as the central location for our team's programming development.
+Select the routine by [describe how: auton selector on the brain screen, limit switch, etc.].
 
-We use Git and GitHub to:
+## Contributing
 
-Track changes and maintain code history.
+1. Pull the latest changes: `git pull`
+2. Create a branch for your work: `git checkout -b feature/your-feature-name`
+3. Test on the robot before merging
+4. Commit with a clear message: `git commit -m "Add intake toggle"`
+5. Push and open a pull request: `git push origin feature/your-feature-name`
 
-Collaborate on programming.
+Please don't push untested code directly to `main`. `main` should always be the code we'd be comfortable running at a competition.
 
-Document improvements and bug fixes.
+## Team
 
-Maintain stable versions of competition code.
+- [Name] – [Role, e.g. programmer]
+- [Name] – [Role]
 
-Experiment with new functionalities.
+---
 
-Contributors
-
-DaGoath Robotics Team
-
-All team members contributing to the development of The Big D are part of this project.
-
-Built by DaGoath. Powered by PROS. Driven by The Big D.
+Built with [PROS](https://pros.cs.purdue.edu/). Good luck at competition!
